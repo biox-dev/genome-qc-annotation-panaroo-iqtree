@@ -1,0 +1,110 @@
+{
+  "inputs": [
+    {
+      "name": "alignment",
+      "label": "Core gene alignment",
+      "type": "FileSelect",
+      "input_type": "file",
+      "db": true,
+      "required": true,
+      "description": "多序列比对文件（FASTA 格式的 .aln / .fa，如 Panaroo 的 core_gene_alignment.aln），要求所有序列已对齐且等长",
+      "resolver": {
+        "accept_formats": [
+          "DEFAULT",
+          "ALN",
+          "FASTA",
+          "FA"
+        ]
+      }
+    },
+    {
+      "name": "prefix",
+      "label": "输出前缀",
+      "type": "BaseInput",
+      "required": false,
+      "description": "IQ-TREE 输出文件前缀，也是产物文件名前缀，默认 iqtree"
+    },
+    {
+      "name": "model",
+      "label": "替换模型",
+      "type": "BaseSelect",
+      "required": false,
+      "description": "MFP=ModelFinder 自动选最优模型并建树（推荐）；TEST=只做模型选择；也可指定具体模型",
+      "data": [
+        {
+          "label": "MFP（ModelFinder 自动选模型并建树）",
+          "value": "MFP"
+        },
+        {
+          "label": "TEST（仅模型选择）",
+          "value": "TEST"
+        },
+        {
+          "label": "GTR+F+I+G4",
+          "value": "GTR+F+I+G4"
+        },
+        {
+          "label": "TVM+F+I+G4",
+          "value": "TVM+F+I+G4"
+        },
+        {
+          "label": "HKY+F+G4",
+          "value": "HKY+F+G4"
+        },
+        {
+          "label": "JC",
+          "value": "JC"
+        }
+      ]
+    },
+    {
+      "name": "ufboot",
+      "label": "超快自举次数 (UFBoot)",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "对应 -B；默认 1000，填 0 表示不做自举"
+    },
+    {
+      "name": "alrt",
+      "label": "SH-aLRT 次数",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "对应 --alrt；默认 1000，填 0 表示不做 SH-aLRT 检验"
+    },
+    {
+      "name": "threads",
+      "label": "线程数",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "对应 -T，默认 4"
+    },
+    {
+      "name": "extra_args",
+      "label": "额外 IQ-TREE 参数",
+      "type": "BaseInput",
+      "required": false,
+      "description": "可选，追加到 iqtree3 命令行的额外参数，如 -o GCF_009738225.1_ASM973822v1_genomic --seed 123"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "tree",
+      "type": "file",
+      "role": "DEFAULT",
+      "label": "系统发育树 (.treefile)",
+      "description": "IQ-TREE 最大似然树，Newick 格式"
+    },
+    {
+      "name": "iqtree_report",
+      "type": "file",
+      "role": "DEFAULT",
+      "label": "IQ-TREE 报告 (.iqtree)",
+      "description": "含模型选择结果、似然值、树长与自举支持值说明的完整日志"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 4,
+    "memory": "8GB"
+  }
+}

@@ -55,7 +55,8 @@ NC_017595.1	Prodigal:v2.6	CDS	104	1468	.	+	0	ID=GCF_000253315_1__00001;Name=dnaA
 | `gene_presence_absence.csv` | `gene_presence_absence_csv` | 基因家族 × 基因组的基因存在缺失矩阵（Panaroo 版，含每个基因的 locus_tag、注释、长度、序列等），role=TABLE |
 | `gene_presence_absence_roary.csv` | `gene_presence_absence_roary_csv` | 同上但兼容 Roary 列格式，role=TABLE，可接 Roary 下游脚本 |
 | `summary_statistics.txt` | `summary_statistics_txt` | 泛基因组统计（core / soft-core / shell / cloud / total 基因家族数） |
-| `core_gene_alignment.aln` | `core_gene_alignment` | 核心基因拼接多序列比对（FASTA 格式），可直接用于建树 |
+| `core_gene_alignment.aln` | `core_gene_alignment` | 核心基因拼接多序列比对（FASTA 格式，全部核心基因） |
+| `core_gene_alignment_filtered.aln` | `core_gene_alignment_filtered` | 同上但按基因熵阈值（Panaroo 自动 q75+1.5×IQR）剔除高熵 / 疑似重组基因，**建树（IQ-TREE 等）请用这一份** |
 | `final_graph.gml` | `final_graph_gml` | 泛基因组基因家族图（GML，可用 Cytoscape 打开） |
 | `combined_protein_CDS.fasta` | `combined_protein_fasta` | 所有基因组的合并蛋白序列 |
 | `outputs.json` | — | 上述产物的登记信息，供下游节点按契约名引用 |

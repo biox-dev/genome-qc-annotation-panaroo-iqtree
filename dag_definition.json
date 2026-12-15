@@ -29,6 +29,12 @@
       "sourceHandle": "prokka_gff",
       "target": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee_1",
       "targetHandle": "gff_files"
+    },
+    {
+      "source": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee_1",
+      "sourceHandle": "core_gene_alignment",
+      "target": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7_1",
+      "targetHandle": "alignment"
     }
   ],
   "nodes": [
@@ -123,6 +129,16 @@
         "y": 470
       },
       "script_id": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee"
+    },
+    {
+      "name": "IQ-TREE3系统发育树构建",
+      "node_id": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7_1",
+      "node_type": "script",
+      "position": {
+        "x": 890,
+        "y": 470
+      },
+      "script_id": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7"
     }
   ]
 }

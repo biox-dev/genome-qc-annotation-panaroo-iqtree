@@ -36,6 +36,12 @@
           "sourceHandle": "prokka_gff",
           "target": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee_1",
           "targetHandle": "gff_files"
+        },
+        {
+          "source": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee_1",
+          "sourceHandle": "core_gene_alignment",
+          "target": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7_1",
+          "targetHandle": "alignment"
         }
       ],
       "nodes": [
@@ -130,6 +136,16 @@
             "y": 470
           },
           "script_id": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee"
+        },
+        {
+          "name": "IQ-TREE3系统发育树构建",
+          "node_id": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7_1",
+          "node_type": "script",
+          "position": {
+            "x": 890,
+            "y": 470
+          },
+          "script_id": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7"
         }
       ]
     },
@@ -226,6 +242,22 @@
       "order_index": 0,
       "script_type": "shell",
       "session_id": "2132412386496221184",
+      "tags": ""
+    },
+    {
+      "category": "default",
+      "component_id": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7",
+      "component_ids": "",
+      "component_type": "script",
+      "container_template_id": "2089923556677783552",
+      "description": "用 IQ-TREE 3 对多序列比对（如 Panaroo core_gene_alignment.aln）做最大似然系统发育树构建，支持 ModelFinder 自动选模型与超快自举",
+      "file_type": "",
+      "img": "",
+      "install_key": "",
+      "name": "IQ-TREE3 系统发育树构建",
+      "order_index": 0,
+      "script_type": "python",
+      "session_id": "2132661429373767680",
       "tags": ""
     }
   ],

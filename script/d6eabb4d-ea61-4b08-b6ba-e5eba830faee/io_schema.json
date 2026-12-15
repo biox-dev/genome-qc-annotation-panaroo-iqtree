@@ -161,6 +161,13 @@
       "role": "DEFAULT"
     },
     {
+      "name": "core_gene_alignment_filtered",
+      "label": "核心基因多序列比对（熵过滤后，推荐用于建树）",
+      "type": "file",
+      "required": false,
+      "role": "DEFAULT"
+    },
+    {
       "name": "final_graph_gml",
       "label": "泛基因组基因家族图",
       "type": "file",

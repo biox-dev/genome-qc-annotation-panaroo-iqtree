@@ -64,7 +64,7 @@ $RUNNER panaroo -i "${INPUTS[@]}" -o "$OD/tmp/panaroo" \
   --clean-mode "$CLEAN_MODE" --aligner "$ALIGNER" $ALN_OPT -t "$CPUS" $EXTRA_ARGS
 
 # 主要产物复制到 output 第一级
-for F in gene_presence_absence.csv gene_presence_absence_roary.csv summary_statistics.txt core_gene_alignment.aln final_graph.gml combined_protein_CDS.fasta; do
+for F in gene_presence_absence.csv gene_presence_absence_roary.csv summary_statistics.txt core_gene_alignment.aln core_gene_alignment_filtered.aln final_graph.gml combined_protein_CDS.fasta; do
   if [ -s "$OD/tmp/panaroo/$F" ]; then
     cp "$OD/tmp/panaroo/$F" "$OD/$F"
   fi
@@ -75,7 +75,7 @@ cat "$OD/summary_statistics.txt"
 
 # 按实际存在情况登记产物（aligner=none 时没有 core_gene_alignment.aln）
 rm -f "$OD/tmp/entries.txt"
-for ENTRY in gene_presence_absence_csv:gene_presence_absence.csv gene_presence_absence_roary_csv:gene_presence_absence_roary.csv summary_statistics_txt:summary_statistics.txt core_gene_alignment:core_gene_alignment.aln final_graph_gml:final_graph.gml combined_protein_fasta:combined_protein_CDS.fasta; do
+for ENTRY in gene_presence_absence_csv:gene_presence_absence.csv gene_presence_absence_roary_csv:gene_presence_absence_roary.csv summary_statistics_txt:summary_statistics.txt core_gene_alignment:core_gene_alignment.aln core_gene_alignment_filtered:core_gene_alignment_filtered.aln final_graph_gml:final_graph.gml combined_protein_fasta:combined_protein_CDS.fasta; do
   KEY=$(echo "$ENTRY" | cut -d: -f1)
   FILE=$(echo "$ENTRY" | cut -d: -f2)
   if [ -s "$OD/$FILE" ]; then
