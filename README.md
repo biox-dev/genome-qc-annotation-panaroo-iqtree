@@ -8,11 +8,17 @@
 | 2 | CheckM2 | `基因组统计与CheckM2完整度评估` | 基础统计 + 完整度 / 污染度 | `genome_stats.tsv` / `contig_stats.tsv` / `checkm2_quality_report.tsv` |
 | 3 | FastANI | `多基因组ANI矩阵-fastANI` | 样本 + 参考基因组全对全 ANI | `<analysis_name>_ani_matrix.tsv` / `_af_matrix.tsv` / `_ani_pairs.tsv` |
 | 4 | Prokka | `Prokka基因组注释-bash` | 基因预测 + 功能注释 | `<prefix>.gff/.gbk/.faa/.fna/.ffn/.tsv/.txt` |
+| 5 | Panaroo 泛基因组 | `Panaroo泛基因组分析-bash` | 汇聚全部 Prokka GFF 做基因家族聚类（strict 过滤）+ 核心基因比对 | `gene_presence_absence.csv` / `gene_presence_absence_roary.csv` / `summary_statistics.txt` / `core_gene_alignment.aln` / `final_graph.gml` |
 
 ## 为什么是并行而不是串行
 
 QUAST / CheckM2 / FastANI / Prokka 都只消费同一个基因组 FASTA，彼此之间没有数据依赖
 （QUAST 不产出下游输入、Prokka 也不需要 ANI 结果），所以 DAG 里没有边，四个节点同层并行。
+
+Panaroo 是唯一的串行节点：它消费 Prokka 每个样本实例产出的 `prokka_gff`，通过
+`gather: "list"` 把散列的所有 GFF 收成一次多文件输入，
+只运行一次（至少需要 2 个基因组才会真正开始聚类）。FastANI / QUAST / CheckM2 的产物不是 Panaroo 的输入。
+Panaroo 的 `clean_mode` / `aligner` / `alignment` / `cpus` / `extra_args` 未被边连接，会作为工作流级表单字段填写。
 
 ## 输入
 
@@ -26,6 +32,8 @@ QUAST / CheckM2 / FastANI / Prokka 都只消费同一个基因组 FASTA，彼此
 | `min_contig` | QUAST 最小 contig 长度 |
 | `frag_len` / `kmer_size` / `min_fraction` / `analysis_name` | FastANI 参数与产物前缀 |
 | `kingdom` / `gcode` / `cpus` / `prefix` / `locustag` | Prokka 参数 |
+| `clean_mode` / `aligner` / `alignment` | Panaroo 参数：污染过滤强度（strict / moderate / sensitive）、比对工具（clustal / mafft / prank / none）、比对范围（core / pan / none） |
+| `extra_args` | 追加给 panaroo 的额外参数，留空即可；`gff_files` 由 Prokka 节点自动 gather，无需填写 |
 
 ## 运行示例
 
@@ -47,14 +55,18 @@ create_analysis_workflow(
     "gcode": 11,
     "cpus": 8,
     "prefix": "SS_genome",
-    "locustag": "SS"
+    "locustag": "SS",
+    "clean_mode": "strict",
+    "aligner": "clustal",
+    "alignment": "core"
   }
 )
 ```
 
 ## 注意事项
 
-- 依赖容器内的 conda 环境：`quast`、`checkm2`、`fastani`、`prokka`（脚本用 `mamba run -n <env>` 调用）。
+- 依赖容器内的 conda 环境：`quast`、`checkm2`、`fastani`、`prokka`、`panaroo`（脚本用 `mamba run -n <env>` 调用）。
+- Panaroo 的 `aligner=clustal` 需要 panaroo 环境里装了 `clustalo`（`mamba install -y -n panaroo -c conda-forge -c bioconda clustalo`）；缺少会报 `Need specified aligner to be installed`。
 - FastANI 是全对全比较，耗时随基因组数平方增长（23 个基因组 ≈ 529 个方向对），基因组多时调大 `threads`。
 - CheckM2 只对细菌 / 古菌有意义。
 - `prefix` 留空时 Prokka 自动取文件名去扩展名；显式给出可固定产物名，便于下游引用。

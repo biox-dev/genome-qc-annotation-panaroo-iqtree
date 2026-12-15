@@ -30,6 +30,12 @@
           "sourceHandle": "genome",
           "target": "c86706f0-145c-4e96-a5ce-c29aa1fdd642_1",
           "targetHandle": "genome_list"
+        },
+        {
+          "source": "prokka_1",
+          "sourceHandle": "prokka_gff",
+          "target": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee_1",
+          "targetHandle": "gff_files"
         }
       ],
       "nodes": [
@@ -113,6 +119,17 @@
             "y": 516.8948871667623
           },
           "script_id": "c86706f0-145c-4e96-a5ce-c29aa1fdd642"
+        },
+        {
+          "gather": "list",
+          "name": "Panaroo泛基因组分析-bash",
+          "node_id": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee_1",
+          "node_type": "script",
+          "position": {
+            "x": 520,
+            "y": 470
+          },
+          "script_id": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee"
         }
       ]
     },
@@ -194,6 +211,22 @@
       "script_type": "python",
       "session_id": "2127443272417677312",
       "tags": "[]"
+    },
+    {
+      "category": "default",
+      "component_id": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee",
+      "component_ids": "",
+      "component_type": "script",
+      "container_template_id": "2089923556677783552",
+      "description": "用 Panaroo 对 n 个 Prokka GFF3 做细菌泛基因组分析：基因家族聚类 + 污染/错误注释过滤（--clean-mode），输出基因存在缺失矩阵（Panaroo / Roary 两版）、核心基因多序列比对、泛基因组统计与基因家族图；panaroo 通过 conda 环境以命令调用（mamba run -n panaroo），不写死安装路径。",
+      "file_type": "",
+      "img": "",
+      "install_key": "",
+      "name": "Panaroo泛基因组分析-bash",
+      "order_index": 0,
+      "script_type": "shell",
+      "session_id": "2132412386496221184",
+      "tags": ""
     }
   ],
   "container_template_specs": [

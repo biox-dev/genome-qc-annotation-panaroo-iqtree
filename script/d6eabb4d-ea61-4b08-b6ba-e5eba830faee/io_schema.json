@@ -1,0 +1,184 @@
+{
+  "inputs": [
+    {
+      "name": "gff_files",
+      "label": "GFF files",
+      "type": "FileSelect",
+      "input_type": "file",
+      "db": true,
+      "multiple": true,
+      "required": true,
+      "resolver": {
+        "accept_formats": [
+          "DEFAULT"
+        ]
+      },
+      "description": "待做泛基因组分析的 Prokka GFF3 注释文件，可多选（至少 2 个）；每个文件须含 ##FASTA 段，Panaroo 从中取 contig 序列",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "clean_mode",
+      "label": "Clean mode",
+      "type": "BaseSelect",
+      "required": true,
+      "initialValue": "strict",
+      "data": [
+        {
+          "label": "strict",
+          "value": "strict"
+        },
+        {
+          "label": "moderate",
+          "value": "moderate"
+        },
+        {
+          "label": "sensitive",
+          "value": "sensitive"
+        }
+      ],
+      "description": "panaroo --clean-mode，对污染 / 错误注释基因的过滤强度，默认 strict（最保守）",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "aligner",
+      "label": "Core gene aligner",
+      "type": "BaseSelect",
+      "required": true,
+      "initialValue": "clustal",
+      "data": [
+        {
+          "label": "clustal",
+          "value": "clustal"
+        },
+        {
+          "label": "mafft",
+          "value": "mafft"
+        },
+        {
+          "label": "prank",
+          "value": "prank"
+        },
+        {
+          "label": "none",
+          "value": "none"
+        }
+      ],
+      "description": "panaroo --aligner，核心基因多序列比对工具；none 表示不做比对（此时无 core_gene_alignment.aln）",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "alignment",
+      "label": "Alignment scope",
+      "type": "BaseSelect",
+      "required": true,
+      "initialValue": "core",
+      "data": [
+        {
+          "label": "core",
+          "value": "core"
+        },
+        {
+          "label": "pan",
+          "value": "pan"
+        },
+        {
+          "label": "none",
+          "value": "none"
+        }
+      ],
+      "description": "panaroo --alignment，比对范围：core 核心基因 / pan 全部基因 / none 不做比对；aligner=none 时也不生成比对文件",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "cpus",
+      "label": "CPU threads",
+      "type": "BaseInputNumber",
+      "required": true,
+      "initialValue": 8,
+      "description": "panaroo -t，并行线程数",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "extra_args",
+      "label": "Extra panaroo args",
+      "type": "BaseInput",
+      "required": false,
+      "description": "追加给 panaroo 的额外参数（如 --merge_paralogs --ref_db none）；留空则不追加"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "gene_presence_absence_csv",
+      "label": "基因存在缺失矩阵（Panaroo 版）",
+      "type": "file",
+      "required": true,
+      "role": "TABLE"
+    },
+    {
+      "name": "gene_presence_absence_roary_csv",
+      "label": "基因存在缺失矩阵（Roary 版）",
+      "type": "file",
+      "required": true,
+      "role": "TABLE"
+    },
+    {
+      "name": "summary_statistics_txt",
+      "label": "泛基因组统计",
+      "type": "file",
+      "required": true,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "core_gene_alignment",
+      "label": "核心基因多序列比对",
+      "type": "file",
+      "required": false,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "final_graph_gml",
+      "label": "泛基因组基因家族图",
+      "type": "file",
+      "required": false,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "combined_protein_fasta",
+      "label": "合并蛋白序列",
+      "type": "file",
+      "required": false,
+      "role": "DEFAULT"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 8,
+    "memory": "16GB"
+  },
+  "ui": {}
+}
