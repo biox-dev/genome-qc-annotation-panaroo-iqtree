@@ -8,8 +8,8 @@
 | 2 | CheckM2 | `基因组统计与CheckM2完整度评估` | 基础统计 + 完整度 / 污染度 | `genome_stats.tsv` / `contig_stats.tsv` / `checkm2_quality_report.tsv` |
 | 3 | FastANI | `多基因组ANI矩阵-fastANI` | 样本 + 参考基因组全对全 ANI | `<analysis_name>_ani_matrix.tsv` / `_af_matrix.tsv` / `_ani_pairs.tsv` |
 | 4 | Prokka | `Prokka基因组注释-bash` | 基因预测 + 功能注释 | `<prefix>.gff/.gbk/.faa/.fna/.ffn/.tsv/.txt` |
-| 5 | Panaroo 泛基因组 | `Panaroo泛基因组分析-bash` | 汇聚全部 Prokka GFF 做基因家族聚类（strict 过滤）+ 核心基因比对 | `gene_presence_absence.csv` / `gene_presence_absence_roary.csv` / `summary_statistics.txt` / `core_gene_alignment.aln` / `final_graph.gml` |
-| 6 | IQ-TREE3 建树 | `IQ-TREE3系统发育树构建` | 用 Panaroo 的 `core_gene_alignment.aln` 做最大似然系统发育树（ModelFinder 自动选模型 + UFBoot + SH-aLRT） | `<prefix>.treefile` / `<prefix>.iqtree` |
+| 5 | Panaroo 泛基因组 | `Panaroo泛基因组分析-bash` | 汇聚全部 Prokka GFF 做基因家族聚类（strict 过滤）+ 核心基因比对 | `gene_presence_absence.csv` / `gene_presence_absence_roary.csv` / `summary_statistics.txt` / `core_gene_alignment.aln` / `core_gene_alignment_filtered.aln` / `final_graph.gml` |
+| 6 | IQ-TREE3 建树 | `IQ-TREE3系统发育树构建` | 用 Panaroo 的 `core_gene_alignment_filtered.aln`（熵过滤后，推荐用于建树）做最大似然系统发育树（ModelFinder 自动选模型 + UFBoot + SH-aLRT） | `<prefix>.treefile` / `<prefix>.iqtree` |
 
 ## 为什么是并行而不是串行
 
@@ -35,7 +35,7 @@ Panaroo 的 `clean_mode` / `aligner` / `alignment` / `cpus` / `extra_args` 未�
 | `kingdom` / `gcode` / `cpus` / `prefix` / `locustag` | Prokka 参数 |
 | `clean_mode` / `aligner` / `alignment` | Panaroo 参数：污染过滤强度（strict / moderate / sensitive）、比对工具（clustal / mafft / prank / none）、比对范围（core / pan / none） |
 | `extra_args` | 追加给 panaroo 的额外参数，留空即可；`gff_files` 由 Prokka 节点自动 gather，无需填写 |
-| `model` / `ufboot` / `alrt` | IQ-TREE3 参数（未连边，工作流级表单）：`model` 默认 `MFP` 自动选模型，`ufboot` / `alrt` 自举与 SH-aLRT 次数默认 1000，填 0 关闭。`alignment` 由 Panaroo 的 `core_gene_alignment` 自动喂入，无需填写 |
+| `model` / `ufboot` / `alrt` | IQ-TREE3 参数（未连边，工作流级表单）：`model` 默认 `MFP` 自动选模型，`ufboot` / `alrt` 自举与 SH-aLRT 次数默认 1000，填 0 关闭。`alignment` 由 Panaroo 的 `core_gene_alignment_filtered` 自动喂入，无需填写 |
 | `prefix`（IQ-TREE3 输出前缀） | 与 Prokka 的 `prefix` 同名，若面板里只出现一个 `prefix` 字段，会同时作用于 Prokka 与 IQ-TREE3 的产物文件名前缀；需要各自不同前缀时请单独跑 IQ-TREE3 节点 |
 
 ## 运行示例

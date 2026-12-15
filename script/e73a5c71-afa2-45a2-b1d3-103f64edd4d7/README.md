@@ -2,6 +2,7 @@
 
 输入一份多序列比对（FASTA 格式，如 Panaroo 泛基因组分析产出的 `core_gene_alignment.aln`），用 IQ-TREE 3 通过最大似然法构建系统发育树：默认 `-m MFP` 调用 ModelFinder 自动挑选最优核苷酸替换模型，并同时给出超快自举（UFBoot）与 SH-aLRT 支持值。产出 Newick 树文件与 IQ-TREE 完整报告。
 
+
 ## 一、输入数据要求
 
 | 输入 | 格式 | 要求 |
@@ -78,5 +79,6 @@ create_analysis_node_script(
 - `-m MFP` + `-B 1000` + `--alrt 1000` 在大比对（>1 Mb）上可能运行较久，可先用 `threads` 提高并行度；只想要树不要自举时把 `ufboot` / `alrt` 设为 0。
 - IQ-TREE 3 通过 conda 环境 `iqtree3` 调用（`mamba run -n iqtree3 iqtree3`，无 mamba 时退化 `conda run -n iqtree3 --no-capture-output iqtree3`），若日志报找不到 `iqtree3` 命令，说明容器里还没装该软件，需要先安装。
 - 脚本主体是 Python（`main.py`，位置参数不依赖，固定读当前目录 `params.json`）；中间文件在 `output/work/`。
-- IQ-TREE 要求 `-B`（ufboot）不少于 1000，且序列数不少于 4 条，否则直接报错退出。
+- IQ-TREE 要求 `-B`（ufboot）不少于 1000，且**序列数不少于 4 条**；脚本会先数比对里的序列数：
+  < 4 条时自动关闭 UFBoot（保留 `--alrt`/模型选择，仍能出树）并在日志打印 WARNING，< 3 条直接报错退出（IQ-TREE 无法建树）。
 - 报错 `Alignment has N sequences ...` 之类信息通常是输入文件不是有效比对，用 `head` 检查文件头即可确认。

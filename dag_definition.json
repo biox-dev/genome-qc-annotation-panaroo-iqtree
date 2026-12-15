@@ -32,7 +32,7 @@
     },
     {
       "source": "d6eabb4d-ea61-4b08-b6ba-e5eba830faee_1",
-      "sourceHandle": "core_gene_alignment",
+      "sourceHandle": "core_gene_alignment_filtered",
       "target": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7_1",
       "targetHandle": "alignment"
     }
