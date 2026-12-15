@@ -1,0 +1,71 @@
+{
+  "inputs": [
+    {
+      "db": true,
+      "description": "待质控的组装基因组核酸 FASTA",
+      "input_type": "file",
+      "label": "Genome FASTA",
+      "name": "genome",
+      "required": true,
+      "resolver": {
+        "accept_formats": [
+          "DEFAULT"
+        ]
+      },
+      "rules": [
+        {
+          "message": "This field cannot be empty!",
+          "required": true
+        }
+      ],
+      "type": "FileSelect"
+    },
+    {
+      "description": "只统计长度不小于该值的 contig（QUAST --min-contig）",
+      "initialValue": 500,
+      "label": "Min contig length",
+      "name": "min_contig",
+      "required": true,
+      "type": "BaseInputNumber"
+    },
+    {
+      "description": "QUAST 使用的线程数",
+      "initialValue": 8,
+      "label": "Threads",
+      "name": "threads",
+      "required": true,
+      "type": "BaseInputNumber"
+    }
+  ],
+  "outputs": [
+    {
+      "description": "QUAST 质控汇总（每项关键指标一行）",
+      "label": "quast_summary",
+      "name": "quast_summary",
+      "required": true,
+      "role": "TABLE",
+      "type": "file"
+    },
+    {
+      "description": "QUAST 原始 report.tsv（全部统计指标，指标为行）",
+      "label": "quast_report",
+      "name": "quast_report",
+      "required": true,
+      "role": "TABLE",
+      "type": "file"
+    },
+    {
+      "description": "QUAST transposed_report.tsv（每个 assembly 一行）",
+      "label": "quast_transposed",
+      "name": "quast_transposed",
+      "required": true,
+      "role": "TABLE",
+      "type": "file"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 4,
+    "memory": "6GB"
+  }
+}

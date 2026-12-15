@@ -1,0 +1,111 @@
+{
+  "nodes": [
+    {
+      "node_id": "input-genome_list",
+      "node_type": "input",
+      "position": {
+        "x": -540,
+        "y": 200
+      },
+      "name": "Genome FASTA list（FastANI 多选）",
+      "input": {
+        "db": true,
+        "input_type": "file",
+        "label": "Genome FASTA list（FastANI 多选）",
+        "multiple": true,
+        "name": "genome_list",
+        "port_name": "genome",
+        "required": true,
+        "resolver": {
+          "accept_formats": [
+            "DEFAULT"
+          ]
+        },
+        "rules": [
+          {
+            "message": "该字段不能为空!",
+            "required": true
+          }
+        ],
+        "type": "FileSelect"
+      },
+      "outputs": {
+        "genome": {
+          "label": "genome file",
+          "role": "DEFAULT",
+          "type": "file"
+        }
+      }
+    },
+    {
+      "node_id": "quast_1",
+      "node_type": "script",
+      "position": {
+        "x": -28.361111111111114,
+        "y": -69.95740740740742
+      },
+      "name": "QUAST组装质控评估",
+      "script_id": "276b12f8-ad6e-4590-ad2c-f8abbcbf4045",
+      "scatter": "each"
+    },
+    {
+      "node_id": "checkm2_1",
+      "node_type": "script",
+      "position": {
+        "x": 139.9148148148148,
+        "y": 191.6388888888889
+      },
+      "name": "基因组统计与CheckM2完整度评估",
+      "script_id": "c2d4bb9a-41a9-4c28-95fe-de795d4ef085",
+      "scatter": "each"
+    },
+    {
+      "node_id": "prokka_1",
+      "node_type": "script",
+      "position": {
+        "x": 149.14332393681855,
+        "y": 432.07247189087127
+      },
+      "name": "Prokka基因组注释-bash",
+      "script_id": "717bad01-f9b5-46cc-8a3d-730c698901fc",
+      "scatter": "each"
+    },
+    {
+      "node_id": "c86706f0-145c-4e96-a5ce-c29aa1fdd642_1",
+      "node_type": "script",
+      "position": {
+        "x": -178.37785418813627,
+        "y": 516.8948871667623
+      },
+      "name": "多基因组ANI矩阵-fastANI",
+      "script_id": "c86706f0-145c-4e96-a5ce-c29aa1fdd642",
+      "gather": "list"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input-genome_list",
+      "sourceHandle": "genome",
+      "target": "quast_1",
+      "targetHandle": "genome"
+    },
+    {
+      "source": "input-genome_list",
+      "sourceHandle": "genome",
+      "target": "checkm2_1",
+      "targetHandle": "genome"
+    },
+    {
+      "source": "input-genome_list",
+      "sourceHandle": "genome",
+      "target": "prokka_1",
+      "targetHandle": "genome_file"
+    },
+    {
+      "source": "input-genome_list",
+      "sourceHandle": "genome",
+      "target": "c86706f0-145c-4e96-a5ce-c29aa1fdd642_1",
+      "targetHandle": "genome_list"
+    }
+  ]
+}

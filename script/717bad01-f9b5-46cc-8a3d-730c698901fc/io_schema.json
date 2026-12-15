@@ -1,0 +1,183 @@
+{
+  "inputs": [
+    {
+      "name": "genome_file",
+      "label": "Genome FASTA",
+      "type": "FileSelect",
+      "input_type": "file",
+      "db": true,
+      "required": true,
+      "resolver": {
+        "accept_formats": [
+          "DEFAULT"
+        ]
+      },
+      "description": "待注释的基因组核酸序列文件（fa / fasta / fna / fsa，可多 contig）",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "kingdom",
+      "label": "Kingdom",
+      "type": "BaseSelect",
+      "required": true,
+      "initialValue": "Bacteria",
+      "data": [
+        {
+          "label": "Bacteria",
+          "value": "Bacteria"
+        },
+        {
+          "label": "Archaea",
+          "value": "Archaea"
+        },
+        {
+          "label": "Viruses",
+          "value": "Viruses"
+        },
+        {
+          "label": "Mitochondria",
+          "value": "Mitochondria"
+        }
+      ],
+      "description": "prokka --kingdom，决定用哪个 kingdom 参考库，默认 Bacteria",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "genus",
+      "label": "Genus",
+      "type": "BaseInput",
+      "required": false,
+      "description": "prokka --genus，属名（如 Ligilactobacillus）；留空则不传该参数"
+    },
+    {
+      "name": "species",
+      "label": "Species",
+      "type": "BaseInput",
+      "required": false,
+      "description": "prokka --species，种加词（如 crispatus）；留空则不传该参数"
+    },
+    {
+      "name": "strain",
+      "label": "Strain",
+      "type": "BaseInput",
+      "required": false,
+      "description": "prokka --strain，菌株名；留空则不传该参数"
+    },
+    {
+      "name": "gcode",
+      "label": "Genetic code",
+      "type": "BaseInputNumber",
+      "required": true,
+      "initialValue": 11,
+      "description": "prokka --gcode，遗传密码表编号，细菌常用 11",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "prefix",
+      "label": "Output prefix",
+      "type": "BaseInput",
+      "required": false,
+      "description": "prokka --prefix，输出文件名前缀；留空时取基因组文件名去扩展名"
+    },
+    {
+      "name": "locustag",
+      "label": "Locus tag prefix",
+      "type": "BaseInput",
+      "required": false,
+      "description": "prokka --locustag，基因编号前缀；留空时由 prefix 规整得到（不填 prokka 会随机生成）"
+    },
+    {
+      "name": "cpus",
+      "label": "CPU threads",
+      "type": "BaseInputNumber",
+      "required": true,
+      "initialValue": 8,
+      "description": "prokka --cpus，并行线程数",
+      "rules": [
+        {
+          "required": true,
+          "message": "该字段不能为空!"
+        }
+      ]
+    },
+    {
+      "name": "extra_args",
+      "label": "Extra prokka args",
+      "type": "BaseInput",
+      "required": false,
+      "description": "追加给 prokka 的额外参数（如 --rfam --addgenes）；留空则不追加"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "prokka_gff",
+      "label": "GFF3 注释",
+      "type": "file",
+      "required": true,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "prokka_gbk",
+      "label": "GenBank 注释",
+      "type": "file",
+      "required": true,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "prokka_faa",
+      "label": "蛋白序列",
+      "type": "file",
+      "required": true,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "prokka_fna",
+      "label": "基因核酸序列",
+      "type": "file",
+      "required": true,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "prokka_ffn",
+      "label": "基因特征核酸序列",
+      "type": "file",
+      "required": true,
+      "role": "DEFAULT"
+    },
+    {
+      "name": "prokka_tsv",
+      "label": "注释总表",
+      "type": "file",
+      "required": true,
+      "role": "TABLE"
+    },
+    {
+      "name": "prokka_summary_txt",
+      "label": "注释统计",
+      "type": "file",
+      "required": true,
+      "role": "DEFAULT"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 8,
+    "memory": "8GB"
+  },
+  "ui": {}
+}

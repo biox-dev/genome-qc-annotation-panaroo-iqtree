@@ -1,0 +1,109 @@
+{
+  "gather": {
+    "field": "genome_list",
+    "mode": "list"
+  },
+  "inputs": [
+    {
+      "name": "genome_list",
+      "label": "Genome FASTA list",
+      "type": "FileSelect",
+      "required": true,
+      "rules": [
+        {
+          "required": true,
+          "message": "This field cannot be empty!"
+        }
+      ],
+      "description": "参与两两比较的基因组清单，一行一个：写 fasta 绝对路径，或「基因组名<TAB>fasta 路径」自定义显示名，也可直接写一个存放多个 fasta 的目录（自动扫描 .fasta/.fa/.fna/.fsa/.fas）。至少 2 个基因组。",
+      "db": true,
+      "input_type": "file",
+      "resolver": {
+        "accept_formats": [
+          "DEFAULT",
+          "TABLE"
+        ]
+      },
+      "multiple": true
+    },
+    {
+      "name": "frag_len",
+      "label": "Fragment length (bp)",
+      "type": "BaseInputNumber",
+      "initialValue": 3000,
+      "required": true,
+      "rules": [
+        {
+          "required": true,
+          "message": "This field cannot be empty!"
+        }
+      ],
+      "description": "fastANI 的 --fragLen，官方默认 3000 bp；基因组很小时可调小到 1000"
+    },
+    {
+      "name": "kmer_size",
+      "label": "K-mer size",
+      "type": "BaseInputNumber",
+      "initialValue": 16,
+      "required": true,
+      "rules": [
+        {
+          "required": true,
+          "message": "This field cannot be empty!"
+        }
+      ],
+      "description": "fastANI 的 -k，官方默认 16"
+    },
+    {
+      "name": "min_fraction",
+      "label": "Min fraction",
+      "type": "BaseInputNumber",
+      "initialValue": 0.2,
+      "required": true,
+      "rules": [
+        {
+          "required": true,
+          "message": "This field cannot be empty!"
+        }
+      ],
+      "description": "fastANI 的 --minFraction，可比对片段占比低于该值则该对不输出结果，官方默认 0.2"
+    },
+    {
+      "name": "threads",
+      "label": "Threads",
+      "type": "BaseInputNumber",
+      "initialValue": 4,
+      "required": true,
+      "rules": [
+        {
+          "required": true,
+          "message": "This field cannot be empty!"
+        }
+      ],
+      "description": "fastANI 的 -t 线程数"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "ani_matrix",
+      "type": "file",
+      "role": "TABLE"
+    },
+    {
+      "name": "af_matrix",
+      "type": "file",
+      "role": "TABLE"
+    },
+    {
+      "name": "ani_pairs",
+      "type": "file",
+      "role": "TABLE"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 4,
+    "memory": "6GB"
+  },
+  "ui": {}
+}

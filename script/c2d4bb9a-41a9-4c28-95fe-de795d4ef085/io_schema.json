@@ -1,0 +1,83 @@
+{
+  "inputs": [
+    {
+      "db": true,
+      "description": "待统计的基因组核酸 FASTA（三代组装结果）",
+      "input_type": "file",
+      "label": "Genome FASTA",
+      "name": "genome",
+      "required": true,
+      "resolver": {
+        "accept_formats": [
+          "DEFAULT"
+        ]
+      },
+      "rules": [
+        {
+          "message": "This field cannot be empty!",
+          "required": true
+        }
+      ],
+      "type": "FileSelect"
+    },
+    {
+      "description": "CheckM2 使用的线程数",
+      "initialValue": 8,
+      "label": "Threads",
+      "name": "threads",
+      "required": true,
+      "type": "BaseInputNumber"
+    },
+    {
+      "db": true,
+      "description": "已登记的 CheckM2 参考数据库目录（DATABASE）",
+      "input_type": "file",
+      "label": "CheckM2 database",
+      "name": "checkm2_db",
+      "required": true,
+      "resolver": {
+        "accept_formats": [
+          "DATABASE"
+        ]
+      },
+      "rules": [
+        {
+          "message": "This field cannot be empty!",
+          "required": true
+        }
+      ],
+      "type": "FileSelect"
+    }
+  ],
+  "outputs": [
+    {
+      "description": "基因组汇总统计（含CheckM2完整度/污染度）",
+      "label": "genome_stats",
+      "name": "genome_stats",
+      "required": true,
+      "role": "TABLE",
+      "type": "file"
+    },
+    {
+      "description": "逐 contig 的长度 / GC / N 统计",
+      "label": "contig_stats",
+      "name": "contig_stats",
+      "required": true,
+      "role": "TABLE",
+      "type": "file"
+    },
+    {
+      "description": "CheckM2 quality_report.tsv",
+      "label": "checkm2_quality",
+      "name": "checkm2_quality",
+      "required": true,
+      "role": "TABLE",
+      "type": "file"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 4,
+    "memory": "6GB"
+  }
+}
