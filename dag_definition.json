@@ -35,6 +35,18 @@
       "sourceHandle": "core_gene_alignment_filtered",
       "target": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7_1",
       "targetHandle": "alignment"
+    },
+    {
+      "source": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7_1",
+      "sourceHandle": "tree",
+      "target": "f3ee0130-2259-48ec-b6e7-a5b9bd3ee657_1",
+      "targetHandle": "tree"
+    },
+    {
+      "source": "c86706f0-145c-4e96-a5ce-c29aa1fdd642_1",
+      "sourceHandle": "ani_matrix",
+      "target": "46904196-d4a3-4bbf-9bb5-269fd9ed11f5_1",
+      "targetHandle": "matrix_file"
     }
   ],
   "nodes": [
@@ -139,6 +151,26 @@
         "y": 470
       },
       "script_id": "e73a5c71-afa2-45a2-b1d3-103f64edd4d7"
+    },
+    {
+      "name": "系统发育树可视化-可指定外群",
+      "node_id": "f3ee0130-2259-48ec-b6e7-a5b9bd3ee657_1",
+      "node_type": "script",
+      "position": {
+        "x": 1230,
+        "y": 470
+      },
+      "script_id": "f3ee0130-2259-48ec-b6e7-a5b9bd3ee657"
+    },
+    {
+      "name": "通用热图可视化-pheatmap",
+      "node_id": "46904196-d4a3-4bbf-9bb5-269fd9ed11f5_1",
+      "node_type": "script",
+      "position": {
+        "x": -178.37785418813627,
+        "y": 800
+      },
+      "script_id": "46904196-d4a3-4bbf-9bb5-269fd9ed11f5"
     }
   ]
 }

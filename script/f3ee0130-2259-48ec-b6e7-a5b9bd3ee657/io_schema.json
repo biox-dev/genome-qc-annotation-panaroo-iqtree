@@ -1,0 +1,145 @@
+{
+  "inputs": [
+    {
+      "name": "tree",
+      "label": "系统发育树文件 (Newick)",
+      "type": "FileSelect",
+      "input_type": "file",
+      "db": true,
+      "required": true,
+      "description": "Newick 格式树文件（.treefile / .nwk / .tree，如 IQ-TREE 的 iqtree.treefile），可含节点支持值",
+      "resolver": {
+        "accept_formats": [
+          "DEFAULT",
+          "TREEFILE",
+          "TREE",
+          "NWK",
+          "NEWICK"
+        ]
+      }
+    },
+    {
+      "name": "outgroup",
+      "label": "外群（可选）",
+      "type": "BaseInput",
+      "required": false,
+      "description": "指定外群用于重新定根，填树上的末端名（多个用逗号分隔）；留空保持原根。外群在图中标红加粗并加淡色底带"
+    },
+    {
+      "name": "support_style",
+      "label": "支持值展示方式",
+      "type": "BaseSelect",
+      "required": false,
+      "description": "dots=节点圆点按 UFBoot 分档（>=95 实心黑 / 75-95 灰 / <75 空心，含图例）；text=标注原始支持值文字；both=圆点+文字；none=不标注",
+      "data": [
+        {
+          "label": "圆点（发表级，推荐）",
+          "value": "dots"
+        },
+        {
+          "label": "数字文字",
+          "value": "text"
+        },
+        {
+          "label": "圆点 + 文字",
+          "value": "both"
+        },
+        {
+          "label": "不显示",
+          "value": "none"
+        }
+      ]
+    },
+    {
+      "name": "highlight_tips",
+      "label": "高亮末端（可选）",
+      "type": "BaseInput",
+      "required": false,
+      "description": "要突出显示的一个类群末端名，多个用逗号分隔；会加深蓝底带 + 加粗标签"
+    },
+    {
+      "name": "highlight_label",
+      "label": "高亮类群名称（可选）",
+      "type": "BaseInput",
+      "required": false,
+      "description": "写在高亮底带旁的类群名（如 S. vestibularis），留空则不写"
+    },
+    {
+      "name": "font_size",
+      "label": "字号",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "末端名与支持值的基础字号，默认 8（CNS 排版常用 6-8 pt）"
+    },
+    {
+      "name": "fig_width",
+      "label": "图宽（英寸）",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "输出图片宽度，默认 8.5（双栏）"
+    },
+    {
+      "name": "fig_height",
+      "label": "图高（英寸，0=按末端数自动）",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "输出图片高度，默认 0 表示按末端数自动计算（max(3.2, 0.24×n+1.2)）"
+    },
+    {
+      "name": "line_width",
+      "label": "线条粗细 (pt)",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "树枝与圆点边框粗细，默认 0.9"
+    },
+    {
+      "name": "dpi",
+      "label": "PNG 分辨率 (dpi)",
+      "type": "BaseInputNumber",
+      "required": false,
+      "description": "PNG 输出分辨率，默认 600（投稿要求 >=300）"
+    },
+    {
+      "name": "font_family",
+      "label": "字体族（可选）",
+      "type": "BaseInput",
+      "required": false,
+      "description": "如 Arial / Helvetica；留空则自动用 sans-serif（Arial > Helvetica > DejaVu Sans）"
+    },
+    {
+      "name": "title",
+      "label": "图标题",
+      "type": "BaseInput",
+      "required": false,
+      "description": "可选，图中顶部标题；留空则不绘制标题"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "rooted_tree",
+      "type": "file",
+      "role": "DEFAULT",
+      "label": "定根后的树 (.nwk)",
+      "description": "按外群重新定根后的 Newick 树"
+    },
+    {
+      "name": "tip_table",
+      "type": "file",
+      "role": "DEFAULT",
+      "label": "末端统计表 (.tsv)",
+      "description": "每个末端是否外群 / 高亮、根到末端的枝长距离"
+    },
+    {
+      "name": "internal_node_table",
+      "type": "file",
+      "role": "DEFAULT",
+      "label": "内部节点表 (.tsv)",
+      "description": "内部节点 SH-aLRT / UFBoot 支持值、枝长、下辖末端数与末端列表"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 1,
+    "memory": "4GB"
+  }
+}

@@ -9,7 +9,7 @@
     "img": "",
     "input_component_ids": [],
     "install_key": "",
-    "name": "多基因组组装质控与注释流程_QUAST-CheckM2-FastANI-Prokka",
+    "name": "多基因组质控-泛基因组-系统发育流程",
     "order_index": 0,
     "output_component_ids": [],
     "parent_component_id": "",

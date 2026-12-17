@@ -1,0 +1,343 @@
+{
+  "inputs": [
+    {
+      "name": "matrix_file",
+      "label": "数值矩阵文件（第一列为行名）",
+      "type": "FileSelect",
+      "input_type": "file",
+      "db": true,
+      "resolver": {
+        "accept_formats": [
+          "TABLE",
+          "DEFAULT",
+          "TSV",
+          "CSV"
+        ]
+      },
+      "required": true,
+      "rules": [
+        {
+          "required": true,
+          "message": "请选择数值矩阵文件"
+        }
+      ]
+    },
+    {
+      "name": "cluster_rows",
+      "label": "对行做层次聚类（画行树）",
+      "type": "BaseSwitch",
+      "initialValue": true,
+      "required": false
+    },
+    {
+      "name": "cluster_cols",
+      "label": "对列做层次聚类（画列树）",
+      "type": "BaseSwitch",
+      "initialValue": true,
+      "required": false
+    },
+    {
+      "name": "cluster_method",
+      "label": "聚类连接方法",
+      "type": "BaseSelect",
+      "initialValue": "average",
+      "required": false,
+      "data": [
+        {
+          "label": "average（UPGMA，推荐）",
+          "value": "average"
+        },
+        {
+          "label": "complete",
+          "value": "complete"
+        },
+        {
+          "label": "ward.D2",
+          "value": "ward.D2"
+        },
+        {
+          "label": "single",
+          "value": "single"
+        },
+        {
+          "label": "mcquitty",
+          "value": "mcquitty"
+        }
+      ]
+    },
+    {
+      "name": "cluster_distance",
+      "label": "聚类距离",
+      "type": "BaseSelect",
+      "initialValue": "euclidean",
+      "required": false,
+      "data": [
+        {
+          "label": "euclidean（欧氏距离）",
+          "value": "euclidean"
+        },
+        {
+          "label": "manhattan（曼哈顿距离）",
+          "value": "manhattan"
+        },
+        {
+          "label": "correlation（1 - Pearson 相关）",
+          "value": "correlation"
+        }
+      ]
+    },
+    {
+      "name": "scale_method",
+      "label": "数值标准化",
+      "type": "BaseSelect",
+      "initialValue": "none",
+      "required": false,
+      "data": [
+        {
+          "label": "none（不标准化）",
+          "value": "none"
+        },
+        {
+          "label": "row（按行 z-score）",
+          "value": "row"
+        },
+        {
+          "label": "column（按列 z-score）",
+          "value": "column"
+        }
+      ]
+    },
+    {
+      "name": "color_palette",
+      "label": "配色方案",
+      "type": "BaseSelect",
+      "initialValue": "blue_white_red",
+      "required": false,
+      "data": [
+        {
+          "label": "blue_white_red（蓝-白-红，默认）",
+          "value": "blue_white_red"
+        },
+        {
+          "label": "white_red（白-红）",
+          "value": "white_red"
+        },
+        {
+          "label": "spectral（Spectral）",
+          "value": "spectral"
+        },
+        {
+          "label": "blue_yellow_red（蓝-黄-红）",
+          "value": "blue_yellow_red"
+        },
+        {
+          "label": "viridis",
+          "value": "viridis"
+        },
+        {
+          "label": "magma",
+          "value": "magma"
+        }
+      ]
+    },
+    {
+      "name": "mask_diagonal",
+      "label": "遮蔽对角线（对称矩阵不重复显示自身值）",
+      "type": "BaseSelect",
+      "initialValue": "auto",
+      "required": false,
+      "data": [
+        {
+          "label": "auto（矩阵对称时自动遮蔽）",
+          "value": "auto"
+        },
+        {
+          "label": "yes",
+          "value": "yes"
+        },
+        {
+          "label": "no",
+          "value": "no"
+        }
+      ]
+    },
+    {
+      "name": "show_values",
+      "label": "在格子里标注数值",
+      "type": "BaseSwitch",
+      "initialValue": false,
+      "required": false
+    },
+    {
+      "name": "value_digits",
+      "label": "数值小数位数",
+      "type": "BaseInputNumber",
+      "initialValue": 2,
+      "required": false
+    },
+    {
+      "name": "number_color",
+      "label": "格子里数字的颜色",
+      "type": "BaseSelect",
+      "initialValue": "auto",
+      "required": false,
+      "data": [
+        {
+          "label": "auto（按配色深浅自动选）",
+          "value": "auto"
+        },
+        {
+          "label": "dark（深色）",
+          "value": "dark"
+        },
+        {
+          "label": "light（白色）",
+          "value": "light"
+        }
+      ]
+    },
+    {
+      "name": "value_min",
+      "label": "色标最小值（0 = 自动按数据范围）",
+      "type": "BaseInputNumber",
+      "initialValue": 0,
+      "required": false
+    },
+    {
+      "name": "value_max",
+      "label": "色标最大值（0 = 自动按数据范围）",
+      "type": "BaseInputNumber",
+      "initialValue": 0,
+      "required": false
+    },
+    {
+      "name": "cluster_k_rows",
+      "label": "行聚类切成 k 簇并加色条（1 = 不切）",
+      "type": "BaseInputNumber",
+      "initialValue": 1,
+      "required": false
+    },
+    {
+      "name": "cluster_k_cols",
+      "label": "列聚类切成 k 簇并加色条（1 = 不切）",
+      "type": "BaseInputNumber",
+      "initialValue": 1,
+      "required": false
+    },
+    {
+      "name": "shorten_labels",
+      "label": "简化标签（去掉 _genomic 之类的后缀）",
+      "type": "BaseSwitch",
+      "initialValue": true,
+      "required": false
+    },
+    {
+      "name": "max_label_length",
+      "label": "标签最大字符数（超出截断）",
+      "type": "BaseInputNumber",
+      "initialValue": 30,
+      "required": false
+    },
+    {
+      "name": "cell_border",
+      "label": "画单元格边框",
+      "type": "BaseSwitch",
+      "initialValue": false,
+      "required": false
+    },
+    {
+      "name": "font_size",
+      "label": "基础字号（pt）",
+      "type": "BaseInputNumber",
+      "initialValue": 9,
+      "required": false
+    },
+    {
+      "name": "show_rownames",
+      "label": "显示行名",
+      "type": "BaseSwitch",
+      "initialValue": true,
+      "required": false
+    },
+    {
+      "name": "show_colnames",
+      "label": "显示列名",
+      "type": "BaseSwitch",
+      "initialValue": true,
+      "required": false
+    },
+    {
+      "name": "col_angle",
+      "label": "列名旋转角度",
+      "type": "BaseSelect",
+      "initialValue": "auto",
+      "required": false,
+      "tooltip": "列名（横轴标签）的旋转角度：auto 根据列名长度自动选 0 / 45；0 表示水平不旋转",
+      "data": [
+        {
+          "label": "auto（自动）",
+          "value": "auto"
+        },
+        {
+          "label": "0（水平，不旋转）",
+          "value": "0"
+        },
+        {
+          "label": "45",
+          "value": "45"
+        },
+        {
+          "label": "90（竖排）",
+          "value": "90"
+        },
+        {
+          "label": "270",
+          "value": "270"
+        },
+        {
+          "label": "315",
+          "value": "315"
+        }
+      ]
+    },
+    {
+      "name": "plot_title",
+      "label": "图标题",
+      "type": "BaseInput",
+      "initialValue": "",
+      "required": false
+    },
+    {
+      "name": "legend_title",
+      "label": "指标名 / 单位（写在标题后）",
+      "type": "BaseInput",
+      "initialValue": "",
+      "required": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "heatmap_pdf",
+      "type": "file"
+    },
+    {
+      "name": "heatmap_png",
+      "type": "file"
+    },
+    {
+      "name": "heatmap_order_tsv",
+      "type": "file",
+      "role": "TABLE"
+    },
+    {
+      "name": "summary_txt",
+      "type": "file",
+      "role": "TABLE"
+    }
+  ],
+  "params": [],
+  "resources": {
+    "cpu": 2,
+    "memory": "4GB"
+  }
+}
